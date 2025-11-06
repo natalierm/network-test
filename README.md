@@ -32,22 +32,20 @@ You can run the script using either the installed command or `uvx`:
 
 ```bash
 # Using the installed command (requires install with pip -e):
-network-test example.com
-network-test 8.8.8.8
+
+uv build
 
 # Using uvx (recommended, no install required):
 # uvx automatically installs dependencies from pyproject.toml
-uvx run network_test.main example.com
-uvx run network_test.main 8.8.8.8
+uvx dist/network_test-0.1.0.tar.gz example.com
+uvx dist/network_test-0.1.0.tar.gz 8.8.8.8
 
 # Run with specific Python version and system packages:
-uvx --python 3.11 --system-packages run network_test.main example.com
+uvx --python 3.11 --system-packages network_test-0.1.0.tar.gz example.com
 
 # View current dependencies in the uvx environment:
 uvx pip freeze
 
-# Install additional dependencies temporarily:
-uvx pip install requests  # Just for this run
 ```
 
 The output will be in CSV format with the following columns:
