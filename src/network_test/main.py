@@ -3,6 +3,7 @@ import csv
 import datetime
 from icmplib import ping, resolve
 import socket
+import ipaddress
 
 def check_host(host: str) -> dict:
     """
@@ -15,11 +16,16 @@ def check_host(host: str) -> dict:
         dict: Results containing timestamp, target, protocol, status, response_time, and bytes_transmitted
     """
     try:
-        # Try to resolve the hostname first
+        # Check if the input is a valid IP address
         try:
-            ip = resolve(host)[0]
-        except socket.gaierror:
-            ip = host  # If resolution fails, use the input as is
+            ipaddress.ip_address(host)
+            ip = host  # It's a valid IP address, use it directly
+        except ValueError:
+            # Not an IP address, try to resolve the hostname
+            try:
+                ip = resolve(host)[0]
+            except socket.gaierror:
+                ip = host  # If resolution fails, use the input as is
         
         # Perform the ping
         result = ping(ip, count=1, interval=1, timeout=2, privileged=False, payload = b'network-test-payload')
